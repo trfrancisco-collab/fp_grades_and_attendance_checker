@@ -249,6 +249,8 @@ START
         IF student_records is not empty
           OUTPUT "Welcome, " followed by the student's name
           CALL student_menu(student_records)
+        ELSE
+          OUTPUT "Student ID, name, program, and year and section do not match any record."
 
       ELSE IF role is "instructor"
         SET instructor to the result of instructor_login()
@@ -261,11 +263,11 @@ START
       ELSE
         OUTPUT "Invalid role. Please choose between Student or Instructor."
 
-      ELSE IF menu_choice is 2
-         IF save_records(records) succeeds
-            CALL log_event("EXIT", saved=number of records)
-            OUTPUT "Records saved. Thank you for using the system."
-            SET running to False
+    ELSE IF menu_choice is 2
+      IF save_records(records) succeeds
+        CALL log_event("EXIT", saved=number of records)
+        OUTPUT "Records saved. Thank you for using the system."
+        SET running to False
 
     ELSE
       OUTPUT "Invalid choice. Please enter a valid number."
