@@ -302,10 +302,9 @@ def view_one_subject(record):
 def view_attendance_summary(student_records):
     """Show absences per subject, with a warning if the limit is reached."""
     for _, record in student_records:
-      print(f"{record['subject']:<30}{record['absences']:>3} unexcused absence(s)")
-    if record["absences"] >= ABSENCE_LIMIT:
-        print(f"  WARNING: Your total count of unexcused absences has reached the limit of {ABSENCE_LIMIT}.")
-
+        print(f"{record['subject']:<30}{record['absences']:>3} unexcused absence(s)")
+        if["absences"] >= ABSENCE_LIMIT:
+            print(f"  WARNING: Your total count of unexcused absences has reached the limit of {ABSENCE_LIMIT}.")
 
 def show_grade_change(old_grades, new_grades):
     """Show the old and new class_standing, exam, project, and gen_avg."""
@@ -313,7 +312,7 @@ def show_grade_change(old_grades, new_grades):
     labels = ("Class standing", "Exam", "Project")
     for label, old, new in zip(labels, old_grades, new_grades):
         print(f"{label:<16}{old:>8.1f}{new:>8.1f}")
-        print(f"{'Gen avg':<16}{compute_gen_avg(*old_grades):>8.2f}{compute_gen_avg(*new_grades):>8.2f}")
+    print(f"{'Gen avg':<16}{compute_gen_avg(*old_grades):>8.2f}{compute_gen_avg(*new_grades):>8.2f}")
 
 
 def show_report(records, instructor):
@@ -322,13 +321,12 @@ def show_report(records, instructor):
     if not rows:
         print("No records found.")
         return
-        gen_avgs = [record_gen_avg(record) for _, record in rows]
-        print("\nCLASS SUMMARY REPORT")
-        print(f"Number of students : {len(rows)}")
-        print(f"Class average      : {sum(gen_avgs) / len(gen_avgs):.2f}")
-        print(f"Highest gen avg    : {max(gen_avgs):.2f}")
-        print(f"Students at risk   : {len(find_at_risk(records, instructor))}")
-
+    gen_avgs = [record_gen_avg(record) for _, record in rows]
+    print("\nCLASS SUMMARY REPORT")
+    print(f"Number of students : {len(rows)}")
+    print(f"Class average      : {sum(gen_avgs) / len(gen_avgs):.2f}")
+    print(f"Highest gen avg    : {max(gen_avgs):.2f}")
+    print(f"Students at risk   : {len(find_at_risk(records, instructor))}")
 
 # ======================================================================
 # FEATURE FUNCTIONS
